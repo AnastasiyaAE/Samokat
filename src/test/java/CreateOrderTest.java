@@ -1,6 +1,3 @@
-import PageObjects.MainPage;
-import PageObjects.OrderPage;
-import PageObjects.RentInfoPage;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -9,6 +6,9 @@ import org.junit.runners.Parameterized;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import pageobjects.MainPage;
+import pageobjects.OrderPage;
+import pageobjects.RentInfoPage;
 
 import static org.junit.Assert.assertTrue;
 
@@ -29,7 +29,7 @@ public class CreateOrderTest {
     private final String orderDuration;
     private final String color;
     private final String comment;
-
+    private static final String MAIN_PAGE_URL = "https://qa-scooter.praktikum-services.ru/";
 
     public CreateOrderTest(String userName, String fullName, String address, String phoneNumber,
                            String undergroundName, String orderDate, String orderDuration, String color, String comment){
@@ -57,12 +57,12 @@ public class CreateOrderTest {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
         driver = new ChromeDriver(options);
-        driver.get("https://qa-scooter.praktikum-services.ru/");
+        driver.get(MAIN_PAGE_URL);
     }
 
     // Заказ по верхней кнопке
     @Test
-    public void TestUpperCreateOrderButton() {
+    public void testUpperCreateOrderButton() {
         // Главная страница
         var mainPage = new MainPage(driver);
         mainPage.clickCookieButton();
@@ -75,13 +75,13 @@ public class CreateOrderTest {
 
         // Страница аренды
         var rentInfoPage = new RentInfoPage(driver);
-        rentInfoPage.feelOrderForm(orderDate, orderDuration, color, comment);
+        rentInfoPage.fillOrderForm(orderDate, orderDuration, color, comment);
         assertTrue(rentInfoPage.successfullyText());
     }
 
 
     @Test
-    public void TestBottomCreateOrderButton() {
+    public void testBottomCreateOrderButton() {
         // Главная страница
         var mainPage = new MainPage(driver);
         mainPage.clickCookieButton();
@@ -94,7 +94,7 @@ public class CreateOrderTest {
 
         // Страница аренды
         var rentInfoPage = new RentInfoPage(driver);
-        rentInfoPage.feelOrderForm(orderDate, orderDuration, color, comment);
+        rentInfoPage.fillOrderForm(orderDate, orderDuration, color, comment);
         assertTrue(rentInfoPage.successfullyText());
     }
 

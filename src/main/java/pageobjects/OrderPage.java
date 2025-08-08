@@ -1,4 +1,4 @@
-package PageObjects;
+package pageobjects;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -12,28 +12,6 @@ public class OrderPage {
 
     private final WebDriver driver;
 
-    // Локаторы для вопросов
-    public final String question_0 = "accordion__heading-0";
-    public final String question_1 = "accordion__heading-1";
-    public final String question_2 = "accordion__heading-2";
-    public final String question_3 = "accordion__heading-3";
-    public final String question_4 = "accordion__heading-4";
-    public final String question_5 = "accordion__heading-5";
-    public final String question_6 = "accordion__heading-6";
-    public final String question_7 = "accordion__heading-7";
-
-
-    // Локаторы для ответов
-    private final By answer_0 = By.id("accordion__panel-0");
-    private final By answer_1 = By.id("accordion__panel-1");
-    private final By answer_2 = By.id("accordion__panel-2");
-    private final By answer_3 = By.id("accordion__panel-3");
-    private final By answer_4 = By.id("accordion__panel-4");
-    private final By answer_5 = By.id("accordion__panel-5");
-    private final By answer_6 = By.id("accordion__panel-6");
-    private final By answer_7 = By.id("accordion__panel-7");
-
-
     // Локаторы для страницы заказа
     private final By namePlaceholder = By.xpath("//input[@placeholder='* Имя']");
     private final By fullNamePlaceholder = By.xpath("//input[@placeholder='* Фамилия']");
@@ -42,7 +20,6 @@ public class OrderPage {
     private final By undergroundPlaceholder = By.xpath("//input[@placeholder='* Станция метро']");
     private final By undergroundList = By.className("select-search__select");
     private final By nextButton = By.xpath(".//button[text()='Далее']");
-
 
 
     public OrderPage(WebDriver driver){

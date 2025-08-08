@@ -1,4 +1,4 @@
-package PageObjects;
+package pageobjects;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -34,7 +34,7 @@ public class RentInfoPage {
 
     // Заполнение формы заказа
 
-    public void feelOrderForm(String orderDate, String orderDuration, String color, String comment) {
+    public void fillOrderForm(String orderDate, String orderDuration, String color, String comment) {
         driver.findElement(calendarPlaceholder).click();
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOfAllElementsLocatedBy(calendarObject));

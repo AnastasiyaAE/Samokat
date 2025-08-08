@@ -9,18 +9,30 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.junit.Assert.assertEquals;
 
+public class BaseTest {
+
+    @Before
+    public void setUp() {
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
+        driver = new ChromeDriver(options);
+        driver.get("https://qa-scooter.praktikum-services.ru/");
+    }
+
+    @After
+    public void tearDown() {
+        driver.quit();
+    }
+
 @RunWith(Parameterized.class)
 public class FaqListTest {
 
     // Веб-драйвер
     private WebDriver driver;
 
-
     private final String question;
 
-
     private final String answer;
-
 
     public FaqListTest(String question, String answer){
         this.question = question;
@@ -40,24 +52,10 @@ public class FaqListTest {
                 {"Я жизу за МКАДом, привезёте?", "Да, обязательно. Всем самокатов! И Москве, и Московской области."}
         };
     }
-
-    @Before
-    public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
-        driver = new ChromeDriver(options);
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-    }
-
     @Test
     public void checkFAQListElement() {
         var mainPage = new MainPage(driver);
         var actualAnswer = mainPage.getAnswerFaqListElement(question);
         assertEquals(answer, actualAnswer);
-    }
-
-    @After
-    public void tearDown() {
-        driver.quit();
     }
 }
